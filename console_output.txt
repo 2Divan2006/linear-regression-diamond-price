@@ -1,0 +1,62 @@
+Cleaning: {'raw_rows': 53940, 'duplicates_removed': 146, 'invalid_rows_removed': 22, 'missing_values': 0, 'clean_rows': 53772}
+Train 43017 | Test 10755
+
+=== MODEL COMPARISON (test set, USD) ===
+                                                                           Model        MAE            MSE       RMSE     R2  R2_log_space
+                                                        1. Simple: price ~ carat 1,001.1802 2,333,347.5697 1,527.5299 0.8498           NaN
+                                       2. Multiple: all features (incl. x, y, z)   726.5761 1,258,546.7334 1,121.8497 0.9190           NaN
+                                         3. Multiple: dropped x, y, z (high VIF)   798.3110 1,315,617.2255 1,147.0036 0.9153           NaN
+4. Log-log multiple: log(price) ~ log(carat) + cut, color, clarity, depth, table   398.7273   672,690.4679   820.1771 0.9567        0.9817
+
+Simple: price = -2,271.2 + 7,784.9 * carat
+
+VIF all features (top 8):
+     feature      VIF
+          y 598.6125
+          x 564.5103
+          z 378.4223
+      carat  25.9566
+clarity_SI1  14.9779
+clarity_VS2  14.4435
+clarity_SI2  11.5711
+  cut_Ideal  11.4604
+
+VIF reduced (top 5):
+     feature     VIF
+clarity_SI1 14.8827
+clarity_VS2 14.3734
+clarity_SI2 11.5189
+  cut_Ideal 11.1954
+clarity_VS1 10.8477
+
+Multiple (all) coefs, x/y/z/carat:
+ carat   11,717.8000
+x       -1,634.5000
+y        1,596.7000
+z       -1,901.9000
+
+Log-model coefficients:
+                coef_log_model  pct_price_effect
+carat                  1.8846               NaN
+clarity_IF             1.1101          203.4605
+clarity_VVS1           1.0145          175.7911
+clarity_VVS2           0.9446          157.1714
+clarity_VS1            0.8080          124.3356
+clarity_VS2            0.7387          109.3187
+clarity_SI1            0.5893           80.2809
+color_D                0.5094           66.4239
+color_E                0.4547           57.5745
+clarity_SI2            0.4243           52.8557
+color_F                0.4132           51.1720
+color_G                0.3489           41.7510
+color_H                0.2572           29.3316
+cut_Ideal              0.1614           17.5150
+cut_Premium            0.1419           15.2455
+color_I                0.1363           14.6066
+cut_Very Good          0.1189           12.6203
+cut_Good               0.0840            8.7590
+depth                 -0.0008           -0.0811
+table                 -0.0006           -0.0588
+
+5-fold CV R2  model3: 0.9159 +/- 0.0027
+5-fold CV R2  model4 (log space): 0.9826 +/- 0.0006
